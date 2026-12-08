@@ -19,7 +19,7 @@ jobs:
         run: |
           set -x
           base64 -d project.b64.txt > project.zip
-          python3 -c "import zipfile; zipfile.ZipFile('project.zip').extractall('restored')"
+          unzip -q project.zip -d restored || true
           ls -la restored
           cp -a restored/five-year-diary-android/. .
           rm -rf restored project.zip
