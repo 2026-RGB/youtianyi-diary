@@ -17,12 +17,22 @@ jobs:
 
       - name: Restore Android project from bundle
         run: |
-          set -x
-          base64 -d project.b64.txt > project.zip
-          unzip -q project.zip -d restored || true
-          ls -la restored
-          cp -a restored/five-year-diary-android/. .
-          rm -rf restored project.zip
+          cat > restore.py <<'PY'
+          import base64, io, os, zipfile
+          raw = open('project.b64.txt', 'rb').read()
+          z = zipfile.ZipFile(io.BytesIO(base64.b64decode(raw)))
+          for name in z.namelist():
+              path = name.replace('\\', '/')
+              if path.endswith('/'):
+                  os.makedirs(path, exist_ok=True)
+              else:
+                  os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
+                  with open(path, 'wb') as f:
+                      f.write(z.read(name))
+          PY
+          python3 restore.py
+          cp -a five-year-diary-android/. .
+          rm -rf restore.py project.b64.txt five-year-diary-android
 
       - name: Commit restored source
         run: |
