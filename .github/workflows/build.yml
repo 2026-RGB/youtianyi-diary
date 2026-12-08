@@ -17,10 +17,12 @@ jobs:
 
       - name: Restore Android project from bundle
         run: |
-          base64 -d project.b64.txt > /tmp/project.zip
-          python3 -c "import zipfile; zipfile.ZipFile('/tmp/project.zip').extractall('/tmp/restored')"
-          cp -a /tmp/restored/five-year-diary-android/. .
-          rm -rf /tmp/restored /tmp/project.zip
+          set -x
+          base64 -d project.b64.txt > project.zip
+          python3 -c "import zipfile; zipfile.ZipFile('project.zip').extractall('restored')"
+          ls -la restored
+          cp -a restored/five-year-diary-android/. .
+          rm -rf restored project.zip
 
       - name: Commit restored source
         run: |
