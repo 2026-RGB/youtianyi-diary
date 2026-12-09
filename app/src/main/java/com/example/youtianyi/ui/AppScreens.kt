@@ -31,6 +31,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -543,11 +544,11 @@ fun SettingsScreen(
                 TextButton(onClick = { vm.removeAnniv(a.key) }) { Text("删除") }
             }
         }
-        Divider(Modifier.padding(vertical = 10.dp))
+        HorizontalDivider(Modifier.padding(vertical = 10.dp))
         SettingRow("导出 JSON", "完整备份，换机靠它") { Button(onClick = { jsonLauncher.launch("又一天备份-${Dates.today()}.json") }) { Text("导出") } }
         SettingRow("导出 Markdown", "纯文字兜底") { Button(onClick = { mdLauncher.launch("又一天-${Dates.today()}.md") }) { Text("导出") } }
         SettingRow("导入 JSON", "合并或覆盖") { Button(onClick = { openLauncher.launch("*/*") }) { Text("选择文件") } }
-        Divider(Modifier.padding(vertical = 10.dp))
+        HorizontalDivider(Modifier.padding(vertical = 10.dp))
         SettingRow("节假日数据", vm.holidayStatus()) { Text("") }
         OutlinedTextField(value = holidayUrl, onValueChange = { holidayUrl = it },
             label = { Text("节假日数据地址（可选）") }, placeholder = { Text("https://.../holidays.json") },
@@ -563,7 +564,7 @@ fun SettingsScreen(
                 }
             }
         }, modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) { Text("检查节假日更新") }
-        Divider(Modifier.padding(vertical = 10.dp))
+        HorizontalDivider(Modifier.padding(vertical = 10.dp))
         SettingRow("填充示例数据", "快速体验各功能") { Button(onClick = { vm.launch { vm.seed() } }) { Text("填充") } }
         SettingRow("清空全部记录", "不可恢复，请先导出备份") {
             Button(onClick = { showClear = true }, colors = ButtonDefaults.buttonColors(containerColor = RestRed)) { Text("清空") }
